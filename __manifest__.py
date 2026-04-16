@@ -1,34 +1,35 @@
 {
-    'name': 'Donaciones FHP',
-    'version': '1.0',
+    'name': 'Website Multi-Cause Donation',
+    'version': '18.0.1.0.1',
     'category': 'Website/Website',
     'sequence': 100,
-    'summary': 'Portal de donaciones para la Familia Hosanna y Pustinik',
+    'summary': 'Website portal to receive and manage multi-cause donations',
     'description': """
-        Módulo para gestionar donaciones a través de la página web.
-        Permite seleccionar múltiples misiones (Escuela Effatá, Radio, etc.)
-        y distribuye automáticamente los ingresos en la contabilidad analítica.
+        Module to manage donations through the website.
+        It allows donors to select multiple causes or missions
+        and automatically distributes the revenue in analytic accounting.
     """,
     'depends': [
-        'website',  # Necesario para el enrutamiento web y el layout (cabecera/pie de página)
-        'payment',  # Necesario para heredar payment.transaction
-        'account',  # Necesario para heredar account.move y usar cuentas analíticas
-        'website_payment', # Necesario para hacer el puente con paymente (módulo bridge)
+        'website',          # Web routing and layout (header/footer)
+        'payment',          # payment.transaction inheritance
+        'account',          # account.move inheritance and analytic accounts
+        'website_payment',  # Bridge module for website payments
     ],
     'data': [
-        # 1. Seguridad SIEMPRE va primero
+        # Security rules must be loaded first
         'security/ir.model.access.csv',
         
-        # 2. Vistas del backend y frontend
-        'views/donation_templates.xml',     # Pagina para selección de causa/misión
-        'views/donation_cause_views.xml',   # Vista del backend para crear las causas/misiones
+        # Backend and frontend views
+        'views/donation_templates.xml',
+        'views/payment_portal_templates.xml',
+        'views/donation_cause_views.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'website_donation/static/src/js/donation_logic.js',
         ],
     },
-    'application': True, # Lo marcamos como True para que aparezca como una App principal
+    'application': True,
     'installable': True,
     'license': 'LGPL-3',
 }

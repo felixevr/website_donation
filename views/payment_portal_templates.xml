@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="payment_pay_inherit_website_donation" inherit_id="payment.pay" name="Donation Payment Pay Inherit">
+        
+        <xpath expr="//div[hasclass('text-bg-light') and hasclass('row')]" position="before">
+            <div class="mb-4 border-bottom pb-3">
+                <a href="javascript:window.history.back();" class="text-decoration-none text-muted d-inline-flex align-items-center custom-back-btn">
+                    <i class="fa fa-arrow-left me-2"></i> Volver
+                </a>
+            </div>
+        </xpath>
+
+    </template>
+
+
+    <template id="payment_form_inherit_website_donation" inherit_id="payment.form" name="Donation Payment Form Layout">
+        
+        <xpath expr="//div[@id='o_payment_form_options']" position="attributes">
+            <attribute name="class" add="card shadow-sm p-4 my-4 border-0 bg-white" separator=" "/>
+        </xpath>
+
+        <xpath expr="//t[@t-call='payment.submit_button']/.." position="attributes">
+            <attribute name="class" remove="d-flex justify-content-end flex-md-row gap-2" separator=" "/>
+            <attribute name="class" add="d-block w-100 p-0 m-0" separator=" "/>
+        </xpath>
+        
+    </template>
+
+
+    <template id="payment_submit_button_inherit_website_donation" inherit_id="payment.submit_button" name="Donation Payment Submit Button">
+        
+        <xpath expr="//button[@name='o_payment_submit_button']" position="replace">
+            
+            <button name="o_payment_submit_button" 
+                    type="submit" 
+                    class="btn btn-primary btn-lg fw-bold shadow-sm py-3 mt-3 w-100" 
+                    disabled="true">
+                <i class="fa fa-lock me-2"></i>
+                <t t-out="submit_button_label"/>
+            </button>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                <i class="fa fa-shield me-1"></i> Transacción cifrada de forma segura
+            </p>
+
+        </xpath>
+        
+    </template>
+
+</odoo>
