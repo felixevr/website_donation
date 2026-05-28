@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="portal_invoice_page_inherit_donation" inherit_id="account.portal_invoice_page" name="Donation Splash on Portal Invoice">
+        <xpath expr="//div[hasclass('o_portal_invoice_sidebar')]" position="before">
+            <t t-if="request.params.get('donacion') == 'exitosa' and invoice.transaction_ids.filtered(lambda tx: tx.donation_cause_ids)">
+                
+                <div id="donation_splash_screen">
+                    <img id="random_donation_gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjh5Z2IyOWhqdTRwNTRkNG82ajQzZWEycDg2OG5xeW8zNWN3cDJkbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bznNJlqAi4pBC/giphy.gif" class="img-fluid rounded shadow-sm mb-4" style="max-height: 250px;" alt="Celebración"/>
+                    <h1 class="display-4 font-weight-bold text-success text-center px-3">
+                        ¡Gracias por tu Generosidad!
+                    </h1>
+                    <script src="/website_donation/static/src/js/lib/confetti.browser.min.js"></script>
+                    <script src="/website_donation/static/src/js/donation_fireworks.js"></script>
+            
+                </div>
+
+            </t>
+        </xpath>
+    </template>
+</odoo>
+

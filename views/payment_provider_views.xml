@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="payment_provider_form_inherit_donation" model="ir.ui.view">
+        <field name="name">payment.provider.form.inherit.donation</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//page[@name='configuration']" position="inside">
+                
+                <!-- <group string="Ajustes de Donación y Pasarela" name="donation_gateway_settings" invisible="code != 'paymentez_ec'"> -->
+                <group string="Ajustes de Donación y Pasarela" name="donation_gateway_settings">
+                    <group>
+                        <field  name="landing_route_type" widget="radio"/>
+                            <div class="text-muted mt-2" colspan="2">
+                                <i class="fa fa-info-circle me-1"/> 
+                                Define a dónde será redirigido el usuario después de un pago exitoso procesado por este proveedor.
+                            </div>
+                    </group>
+                    <!-- <group>
+                        <field  name="paymentez_uid_prefix" placeholder="Ej: DONA-"
+                                help="Prefijo utilizado para evitar colisiones de IDs de usuario en la bóveda de Nuvei si usas la misma cuenta para múltiples entornos."/>
+                    </group> -->
+                </group>
+
+            </xpath>
+        </field>
+    </record>
+  
+</odoo>

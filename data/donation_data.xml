@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="partner_consumidor_final_donacion" model="res.partner">
+            <field name="name">Consumidor Final (Donaciones)</field>
+            <field name="vat">9999999999999</field> 
+            <field name="type">contact</field>
+            <field name="is_company">False</field>
+            <field name="email"></field> <field name="comment">Generado automáticamente para procesar donaciones de usuarios anónimos en la web.</field>
+        </record>
+    </data>
+</odoo>

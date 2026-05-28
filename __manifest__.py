@@ -23,10 +23,15 @@
         'views/donation_templates.xml',
         'views/payment_portal_templates.xml',
         'views/donation_cause_views.xml',
+        'views/payment_provider_views.xml',
+        'views/portal_invoice_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'website_donation/static/src/js/donation_logic.js',
+            'website_donation/static/src/scss/donation_splash.scss', 
+            'website_donation/static/src/js/lib/confetti.browser.min.js', # Cargamos la librería localmente
+            # 'website_donation/static/src/js/donation_splash.js',
         ],
     },
     'application': True,

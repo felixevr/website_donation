@@ -2,3 +2,13 @@ __pycache__/
 *.pyc
 *.pyo
 *.DS_Store
+
+# Ignorar todos los medios en cualquier subcarpeta
+*.gif
+*.svg
+*.png
+*.jpg
+*.jpeg
+
+# Excepción: Salvar el GIF por defecto sin importar en qué subcarpeta esté
+!**/1.gif

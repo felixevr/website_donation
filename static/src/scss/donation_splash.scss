@@ -1,0 +1,30 @@
+/* Animación para desvanecer la pantalla de éxito */
+@keyframes fadeOutSplash {
+    0% { opacity: 1; visibility: visible; }
+    80% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+#donation_splash_screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeOutSplash 4s forwards;
+
+    #random_donation_gif {
+        opacity: 0; /* Invisible por defecto */
+        transition: opacity 0.5s ease-in-out;
+        
+        &.gif-loaded {
+            opacity: 1; /* Visible cuando añadamos esta clase */
+        }
+    }
+}
