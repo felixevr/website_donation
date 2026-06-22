@@ -60,52 +60,73 @@ class PaymentTransaction(models.Model):
         return bool(is_owner or in_session or valid_token)
     
 
+    # def _set_done(self, **kwargs):
+    #     """ Método Maestro: Procesa contabilidad y define ruta de aterrizaje """
+    #     res = super()._set_done(**kwargs)
+        
+    #     for tx in self:
+    #         # --- PARTE A: PROCESAMIENTO CONTABLE ---
+    #         # Si es donación y aún no tiene factura, la creamos.
+    #         if tx.donation_cause_ids and not tx.invoice_ids:
+    #             invoice_vals = {
+    #                 'move_type': 'out_invoice',
+    #                 'partner_id': tx.partner_id.id,
+    #                 'invoice_user_id': False, # Evitamos el error del 'Salesperson'
+    #                 'currency_id': tx.currency_id.id,
+    #                 'invoice_line_ids': [(0, 0, {
+    #                     'name': f"Donación Web: {', '.join(tx.donation_cause_ids.mapped('name'))}",
+    #                     'quantity': 1,
+    #                     'price_unit': tx.amount,
+    #                 })]
+    #             }
+    #             # Creamos, publicamos y vinculamos
+    #             invoice = self.env['account.move'].sudo().create(invoice_vals)
+    #             invoice.action_post()
+    #             tx.invoice_ids = [(4, invoice.id)]
+
+    #         # --- PARTE B: INTELIGENCIA DE ENRUTAMIENTO ---
+    #         # Ahora que la factura existe (si correspondía), decidimos la ruta.
+    #         route_pref = tx.provider_id.landing_route_type
+
+    #         # if route_pref == 'invoice' and tx.invoice_ids:
+    #             # Si el admin eligió 'Portal', enviamos a la factura recién creada.
+    #             # tx.landing_route = tx.invoice_ids[0].get_portal_url()
+
+    #         if route_pref == 'invoice' and tx.invoice_ids:
+    #             # Si el admin eligió 'Portal', enviamos a la factura recién creada.
+    #             # Obtenemos la URL base (ej: /my/invoices/76?access_token=...)
+    #             base_url = tx.invoice_ids[0].get_portal_url()
+    #             # Le inyectamos nuestra bandera "&donacion=exitosa" al final
+    #             tx.landing_route = f"{base_url}&donacion=exitosa"
+            
+    #         elif route_pref == 'thanks' and tx.donation_cause_ids:
+    #             # Si eligió 'Thanks', enviamos a nuestra página de confetti.
+    #             tx.landing_route = f'/donacion/gracias?tx_id={tx.id}'
+    #         # Si es 'default', Odoo ya habrá asignado /payment/confirmation por defecto.
+
+    #     return res
+
     def _set_done(self, **kwargs):
-        """ Método Maestro: Procesa contabilidad y define ruta de aterrizaje """
+        """ Método Maestro: Define ruta de aterrizaje (Sin facturación) """
         res = super()._set_done(**kwargs)
         
         for tx in self:
-            # --- PARTE A: PROCESAMIENTO CONTABLE ---
-            # Si es donación y aún no tiene factura, la creamos.
-            if tx.donation_cause_ids and not tx.invoice_ids:
-                invoice_vals = {
-                    'move_type': 'out_invoice',
-                    'partner_id': tx.partner_id.id,
-                    'invoice_user_id': False, # Evitamos el error del 'Salesperson'
-                    'currency_id': tx.currency_id.id,
-                    'invoice_line_ids': [(0, 0, {
-                        'name': f"Donación Web: {', '.join(tx.donation_cause_ids.mapped('name'))}",
-                        'quantity': 1,
-                        'price_unit': tx.amount,
-                    })]
-                }
-                # Creamos, publicamos y vinculamos
-                invoice = self.env['account.move'].sudo().create(invoice_vals)
-                invoice.action_post()
-                tx.invoice_ids = [(4, invoice.id)]
-
+            # --- PARTE A: PROCESAMIENTO CONTABLE (ELIMINADO) ---
+            # Ya no generamos facturas (account.move). 
+            # El certificado en PDF se generará bajo demanda o mediante otra lógica.
+            
             # --- PARTE B: INTELIGENCIA DE ENRUTAMIENTO ---
-            # Ahora que la factura existe (si correspondía), decidimos la ruta.
             route_pref = tx.provider_id.landing_route_type
 
-            # if route_pref == 'invoice' and tx.invoice_ids:
-                # Si el admin eligió 'Portal', enviamos a la factura recién creada.
-                # tx.landing_route = tx.invoice_ids[0].get_portal_url()
-
-            if route_pref == 'invoice' and tx.invoice_ids:
-                # Si el admin eligió 'Portal', enviamos a la factura recién creada.
-                # Obtenemos la URL base (ej: /my/invoices/76?access_token=...)
-                base_url = tx.invoice_ids[0].get_portal_url()
-                # Le inyectamos nuestra bandera "&donacion=exitosa" al final
-                tx.landing_route = f"{base_url}&donacion=exitosa"
-            
-            elif route_pref == 'thanks' and tx.donation_cause_ids:
+            if route_pref == 'thanks' and tx.donation_cause_ids:
                 # Si eligió 'Thanks', enviamos a nuestra página de confetti.
-                tx.landing_route = f'/donacion/gracias?tx_id={tx.id}'
-            # Si es 'default', Odoo ya habrá asignado /payment/confirmation por defecto.
+                # tx.landing_route = f'/donacion/gracias?tx_id={tx.id}'
+                tx.landing_route = f'/donacion/gracias'
+
+                
+            # (Si prefieres un enrutamiento diferente, lo ajustaremos aquí)
 
         return res
-
     
     def _set_error(self, state_message):
         """ Interceptamos el fallo para cambiar la ruta de aterrizaje dinámicamente e inyectar el error """

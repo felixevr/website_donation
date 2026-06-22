@@ -23,8 +23,12 @@ class DonationController(http.Controller):
         # 1. Capturamos la bandera de error de la URL
         hubo_error_pago = kwargs.get('payment_error') == '1'
         
-        # 2. Extraemos el mensaje de error dinámico de la sesión (y lo borramos de memoria)
-        error_msg = request.session.pop('donation_error_msg', None)
+        # 2. Extraemos y DESTRUIMOS ambos errores de la sesión siempre.
+        err_paymentez = request.session.pop('paymentez_error_msg', None)
+        err_donacion = request.session.pop('donation_error_msg', None)
+        
+        # 3. Priorizamos: Si hay error de banco, mostramos ese. Si no, el de negocio.
+        error_msg = err_paymentez or err_donacion
         
         values = {
             'misiones': causes,

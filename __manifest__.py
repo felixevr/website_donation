@@ -18,6 +18,10 @@
     'data': [
         # Security rules must be loaded first
         'security/ir.model.access.csv',
+
+        # Data objects
+        'data/donation_data.xml',
+        'data/mail_template_data.xml',
         
         # Backend and frontend views
         'views/donation_templates.xml',
